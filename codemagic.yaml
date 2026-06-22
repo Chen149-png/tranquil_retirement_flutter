@@ -21,20 +21,19 @@ workflows:
         - pattern: 'v*'
           include: true
     scripts:
-      - name: Flutter 依赖安装
+      - name: Flutter 依赖安装和预缓存
         script: |
           flutter packages pub get
-      - name: Pod 依赖安装
-        script: |
-          cd ios && pod install
+          flutter precache --ios
       - name: Flutter analyze
         script: |
           flutter analyze
       - name: iOS 签名配置
         script: |
           xcode-project use-profiles
-      - name: 构建 iOS Release
+      - name: 构建 iOS Release (含 Pod 安装)
         script: |
+          cd ios && pod install && cd ..
           flutter build ipa \
             --release \
             --export-options-plist=/Users/builder/export_options.plist
@@ -102,14 +101,13 @@ workflows:
         - $FLUTTER_ROOT/.pub-cache
         - $HOME/Library/Caches/CocoaPods
     scripts:
-      - name: Flutter 依赖安装
+      - name: Flutter 依赖安装和预缓存
         script: |
           flutter packages pub get
-      - name: Pod 依赖安装
+          flutter precache --ios
+      - name: 构建 iOS Debug (含 Pod 安装)
         script: |
-          cd ios && pod install
-      - name: 构建 iOS Debug
-        script: |
+          cd ios && pod install && cd ..
           flutter build ios --debug --no-codesign
     artifacts:
       - build/ios/iphoneos/*.app
