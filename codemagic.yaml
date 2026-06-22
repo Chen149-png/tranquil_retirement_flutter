@@ -1,0 +1,118 @@
+workflows:
+  # ==================== iOS Release ====================
+  ios-release:
+    name: iOS Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      groups:
+        - apple_signing       # Codemagic 后台配置：证书 + Provisioning Profile
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    scripts:
+      - name: Flutter 依赖安装
+        script: |
+          flutter packages pub get
+      - name: Pod 依赖安装
+        script: |
+          cd ios && pod install
+      - name: Flutter analyze
+        script: |
+          flutter analyze
+      - name: iOS 签名配置
+        script: |
+          xcode-project use-profiles
+      - name: 构建 iOS Release
+        script: |
+          flutter build ipa \
+            --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients: []               # 填入你的邮箱
+      scripts:
+        - name: 通知构建完成
+          script: |
+            echo "iOS build finished!"
+
+  # ==================== Android Release ====================
+  android-release:
+    name: Android Release
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    cache:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/.gradle/caches
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    scripts:
+      - name: Flutter 依赖安装
+        script: |
+          flutter packages pub get
+      - name: Flutter analyze
+        script: |
+          flutter analyze
+      - name: 构建 Android APK
+        script: |
+          flutter build apk --release
+      - name: 构建 AAB (Google Play)
+        script: |
+          flutter build appbundle --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+      - build/app/outputs/bundle/**/*.aab
+    publishing:
+      email:
+        recipients: []               # 填入你的邮箱
+
+  # ==================== iOS Debug (测试用) ====================
+  ios-debug:
+    name: iOS Debug
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      groups:
+        - apple_signing
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Flutter 依赖安装
+        script: |
+          flutter packages pub get
+      - name: Pod 依赖安装
+        script: |
+          cd ios && pod install
+      - name: iOS 签名配置
+        script: |
+          xcode-project use-profiles
+      - name: 构建 iOS Debug
+        script: |
+          flutter build ios --debug --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app

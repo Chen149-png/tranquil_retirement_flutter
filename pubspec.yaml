@@ -1,0 +1,114 @@
+name: tranquil_retirement_flutter
+description: "颐养知行 - 智慧养老辅助应用 (Flutter版)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Supabase 后端
+  supabase_flutter: ^2.8.1
+  # 状态管理
+  provider: ^6.1.2
+  # 本地存储
+  shared_preferences: ^2.3.4
+  # 定位服务
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
+  # 拨打电话 / 打开URL
+  url_launcher: ^6.3.1
+  # 音频录制与播放
+  record: ^7.0.0
+  audioplayers: ^6.1.0
+  # 权限管理
+  permission_handler: ^11.3.1
+  # 路径
+  path_provider: ^2.1.5
+  # 时间格式化
+  intl: ^0.20.2
+  # HTTP 请求（AI 接入）
+  http: ^1.2.0
+  # 本地通知（用药提醒）
+  flutter_local_notifications: ^18.0.1
+  # 时区支持（通知需要）
+  timezone: ^0.10.0
+  # 图表（健康趋势）
+  fl_chart: ^0.70.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/1.jpg
+    - assets/images/2.jpg
+    - assets/images/3.jpg
+    - assets/images/4.jpg
+    - assets/images/5.jpg
+    - assets/images/6.jpg
+    - assets/images/7.jpg
+    - assets/images/8.jpg
+    - assets/images/9.jpg
+    - assets/images/10.jpg
+    - assets/images/11.jpg
+    - assets/images/12.jpg
+    - assets/images/13.jpg
+    - assets/images/14.jpg
+    - assets/images/15.jpg
+    - assets/images/16.jpg
+    - assets/images/17.jpg
+    - assets/images/18.jpg
+    - assets/images/19.jpg
+    - assets/images/20.jpg
+    - assets/images/21.jpg
+    - assets/images/22.jpg
+    - assets/images/23.jpg
+    - assets/images/24.jpg
+    - assets/images/25.jpg
+    - assets/images/26.jpg
+    - assets/images/27.jpg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
