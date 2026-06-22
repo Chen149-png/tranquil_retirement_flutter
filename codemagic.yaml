@@ -43,7 +43,8 @@ workflows:
       - /tmp/xcodebuild_logs/*.log
     publishing:
       email:
-        recipients: []               # 填入你的邮箱
+        recipients:
+          - 1752841614@qq.com
       scripts:
         - name: 通知构建完成
           script: |
@@ -84,7 +85,8 @@ workflows:
       - build/app/outputs/bundle/**/*.aab
     publishing:
       email:
-        recipients: []               # 填入你的邮箱
+        recipients:
+          - 1752841614@qq.com
 
   # ==================== iOS Debug (测试用) ====================
   ios-debug:
@@ -92,8 +94,6 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
-      groups:
-        - apple_signing
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -108,9 +108,6 @@ workflows:
       - name: Pod 依赖安装
         script: |
           cd ios && pod install
-      - name: iOS 签名配置
-        script: |
-          xcode-project use-profiles
       - name: 构建 iOS Debug
         script: |
           flutter build ios --debug --no-codesign
